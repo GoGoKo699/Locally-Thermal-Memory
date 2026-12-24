@@ -1,0 +1,26 @@
+# Locally Thermal Memory
+
+> Optimize a single classical bit under independent depolarization, conditional on locally uniform inputs. The best asymptotic readout uses single-spin Z measurements and classical processing.
+
+## Scientific questions
+
+- [Overview](README.md) gives the seven-spin example and the leading time scale.
+- [The model and cutoff](science/model.md) define trace-distance tolerance on every k-site marginal of each message, the order of limits and the Gaussian profile.
+- [Proof map](science/README.md) connects the construction and the uniform converse.
+- [How is the bit stored?](science/encoding.md) gives the array, fixed sign translation, decoder and costs.
+- [Are mixed states required?](science/pure.md) proves the locally constrained span result.
+- [Why do product states suffice after noise?](science/conditioning.md) bounds the global approximation error with a sampled prefix and conditional information.
+- [Why does the error exponent double?](science/overlap.md) squares local expectations using independent copies.
+- [Why this exact transition?](science/profile.md) bounds a shared part of the outputs via truncated noncommuting likelihoods.
+- [What breaks the law?](science/interpretation.md) discusses one-spin constraints, common noise, repetition and testing uniformity.
+
+## Study and reproduction
+
+- [Watrous bridge](learning/WATROUS_BRIDGE.md) starts from three-spin parity and links textbook results to the proof.
+- [Understanding targets](learning/MILESTONES.md) maps M01–M11 to background and M12–M30 to the research argument.
+- [Prior work](references/RELATED_WORK.md) and [BibTeX](references/references.bib) identify inherited results.
+- [Finite checks](verification/README.md) explains how to run [the script](verification/verify.py) with NumPy.
+
+## Keep the distinctions
+
+The reader sees one noisy register without side information or interventions. The writer may use arbitrary entangled states. The optimized quantity is success on two equally likely labels, equal to half of one plus the output trace distance. The 75 percent midpoint is asymptotic. The local tolerance is imposed before storage. Pure-state attainment does not guarantee transmission of an unknown qubit. The two replicas and the prefix record belong only to the proof.

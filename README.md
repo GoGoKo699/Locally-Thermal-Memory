@@ -1,0 +1,48 @@
+# Locally Thermal Memory
+
+**How long can a bit survive when every pair of spins already looks completely random?**
+
+A seven-spin example shows how a bit can hide. Pick three fair bits and write their seven nonempty parities onto seven spins. To store the other message, flip all seven spins. Any two spins still give four equally likely outcomes, yet the two sets of words are disjoint. With independent noise that retains 75% of each polarization, a reader who counts mismatches guesses the bit correctly about **81.9%** of the time.
+
+What happens as the register grows? For $`n`$ qubits subject to independent depolarization, with polarization retention $`e^{-t}`$, the best readout falls through **75% success** near
+
+```math
+t_*=\frac12\ln\frac{n}{2\ln n}.
+```
+
+This is the large-system midpoint when every pair is maximally mixed for each message. The transition narrows as the register grows. Unconstrained repetition keeps its signal for an additional time of roughly $`(\ln\ln n)/2`$.
+
+## The full transition
+
+Require the same local equilibrium on every group of $`k\ge2`$ spins, with $`k`$ fixed. Let $`h=\lfloor k/2\rfloor`$.
+
+| Local requirement | Exponent $`d`$ |
+| --- | --- |
+| Exactly maximally mixed | $`h`$ |
+| Trace distance at most $`n^{-\beta}`$, fixed $`\beta\gt0`$ | $`\min(h,2\beta)`$ |
+
+If $`\sqrt n\,e^{-t}-\sqrt{2d\ln n}\to x`$, the optimal equal-prior success tends to $`(1+\Phi(x))/2`$, where $`\Phi`$ is the standard normal cumulative distribution function. For pairs, the full leading penalty already applies once the local error is at most $`1/\sqrt n`$.
+
+**Classical words and single-spin measurements attain this limit.** The upper bound allows arbitrary entangled inputs and collective readout. Nothing intervenes during storage, and the reader has no side information. The same limit holds for [orthogonal pure inputs](science/pure.md), even when every superposition must look locally thermal. The guarantee concerns one classical bit.
+
+## Read the argument
+
+- [The experiment and theorem](science/model.md) specify the optimization and time window.
+- [Encoding and readout](science/encoding.md) give the word construction and its cost.
+- [The converse](science/README.md) explains how a little local information controls a measurement on the whole register.
+- [Examples and limitations](science/interpretation.md) show why independent noise and the two-spin condition matter.
+
+Start from [Watrous and the memory problem](learning/WATROUS_BRIDGE.md) or the [30 milestones](learning/MILESTONES.md). See [related work](references/RELATED_WORK.md) for comparisons and [llms.txt](llms.txt) for a question-by-question guide.
+
+## Reproduce the finite checks
+
+```sh
+python3 -m pip install -r verification/requirements.txt
+python3 verification/verify.py
+```
+
+The [verification notes](verification/README.md) describe the seven-spin example, a five-spin entangled input and two checks of the proof. The asymptotic result follows from the analytical argument.
+
+## Purpose and contact
+
+This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).

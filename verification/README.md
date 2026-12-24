@@ -1,0 +1,20 @@
+# Finite checks
+
+Run these commands from the repository root in a Python environment with pip.
+
+```sh
+python3 -m pip install -r verification/requirements.txt
+python3 verification/verify.py
+```
+
+The [script](verify.py) enumerates small systems deterministically. It uses NumPy and the Python standard library. A successful run ends with `All finite checks passed.` Numeric comparisons use an absolute tolerance of 1e-12. The checks were exercised with Python 3.12.16 and NumPy 2.3.5.
+
+| Check | What to look for |
+| --- | --- |
+| Seven-spin memory | Eight words balance every pair of spins. The script compares the full binary channel matrix with direct word probabilities. It also checks the true-word bound and averages false alarms over all sign translations. |
+| Pure inputs | Coherent sums over the two word lists give identity divided by four on all 21 pairs. Their reduced cross terms vanish, which checks the entire two-dimensional span. |
+| Marginal error | The first three spins identify a word. Adding a point mass with weight 1/8 gives an independent two-record overlap second moment of 4.1875 on the remaining four spins. |
+| Noncommuting likelihoods | Direct spectral truncation of two six-spin matrices agrees with enumeration of tilted sign pairs. The normalized trace at cap 1.3 is about 0.168274216146. |
+| Entangled input | Every pair of the five-cycle graph state is maximally mixed. After conditioning on one spin, the script reconstructs the four-spin noisy output from thinned Pauli records and checks one term in the information bound. |
+
+For the seven-spin example, the two messages use the array and its global sign reversal. The decoder accepts the first message within one mismatch of any of its words. At polarization retention 0.75 the success probability is about 0.81908417. The optimal value printed alongside it concerns this fixed pair of diagonal states. The large-system threshold and the converse for arbitrary encodings require the analytical proofs.
