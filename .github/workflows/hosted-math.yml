@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: '065cc574b71ac0a8bd7d5993f39a6ea1f34c21c1'
+      CAPTURE_REVISION: '2265eca1ea57bd5181e663d223fcfa958c4a56f2'
       PROOF_PAGE: 'science/rare-events.md'
     steps:
       - name: Check out validation helper source
