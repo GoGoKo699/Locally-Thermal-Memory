@@ -5,6 +5,7 @@ Run these commands from the repository root in a Python environment with pip.
 ```sh
 python3 -m pip install -r verification/requirements.txt
 python3 verification/verify.py
+python3 verification/check_likelihood.py
 ```
 
 The [script](verify.py) enumerates small systems deterministically. It uses NumPy and the Python standard library. A successful run ends with `All finite checks passed.` Numeric comparisons use an absolute tolerance of 1e-12. The checks were exercised with Python 3.12.16 and NumPy 2.3.5.
@@ -18,3 +19,7 @@ The [script](verify.py) enumerates small systems deterministically. It uses NumP
 | Entangled input | Every pair of the five-cycle graph state is maximally mixed. After conditioning on one spin, the script reconstructs the four-spin noisy output from thinned Pauli records and checks one term in the information bound. |
 
 For the seven-spin example, the two messages use the array and its global sign reversal. The decoder accepts the first message within one mismatch of any of its words. At polarization retention 0.75 the success probability is about 0.81908417. The optimal value printed alongside it concerns this fixed pair of diagonal states. The large-system threshold and the converse for arbitrary encodings require the analytical proofs.
+
+## Rare thermal events
+
+[The likelihood check](check_likelihood.py) tests the sparse Pauli preparation on all four matrix units. It compares direct weighted inner products with their product formula on two coherent three-site products that fail to commute. The overlap decreases from 0.998092091 to 0.986097964 under the spectral cap. It also verifies positive order, the thermal cost bound and Cauchy–Schwarz. Two mixed branches with the same mean excitation have different variance coefficients, 0.280888889 and 0.170488889 per site. The [rare-event proof](../science/rare-events.md) explains why one cannot set both coefficients to one.

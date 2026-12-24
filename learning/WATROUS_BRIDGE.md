@@ -1,6 +1,6 @@
 # From quantum state discrimination to a hidden bit
 
-[30 milestones](MILESTONES.md) · [Theorem and model](../science/model.md) · [Proof route](../science/README.md)
+[30 milestones](MILESTONES.md) · [Theorem and model](../science/model.md) · [Rare thermal events](../science/rare-events.md) · [Proof route](../science/README.md)
 
 Imagine a memory whose owner can hand any pair of spins to an observer without revealing the bit. The owner later receives **all** the spins after storage. How much of the bit can still be read?
 
@@ -31,7 +31,7 @@ Use John Watrous, [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/
 
 **What can the owner recover?** Section 3.1.1, Theorem 3.4, gives the Holevo–Helstrom measurement bound and its attainment. Set the prior probability in equation (3.11) to one half and substitute the two **output** states. Here trace distance is half the trace norm of their difference. The success probability is halfway between that distance and one. The book solves the measurement problem for a fixed pair. We also optimize which pair goes into storage.
 
-**How can information bound a joint measurement?** Sections 5.2.1–5.2.3 describe quantum entropy and relative entropy. Theorem 5.35 says a channel cannot increase relative entropy. In particular, replacing a classical record with the states it prepares cannot reveal more about another spin. For a bound on trace distance, apply the optimal binary measurement and then classical Pinsker's inequality from §5.1.2. The book uses base-two entropy. Multiply values in bits by the natural logarithm of two to obtain nats, the units used here.
+**How can information bound a joint measurement?** Section 5.2 describes quantum entropy and relative entropy. Theorem 5.35 says a channel cannot increase relative entropy. In particular, replacing a classical record with the states it prepares cannot reveal more about another spin. Theorem 5.38, quantum Pinsker's inequality, converts a small relative entropy into a small trace distance. The book measures entropy in bits. Multiply by the natural logarithm of two for the nats used in the hidden-bit argument.
 
 ## From the book to the cutoff
 
@@ -52,3 +52,46 @@ Individual components can violate the local constraint. What remains controlled 
 [Milestones M26–M30](MILESTONES.md) track the part of the output that the two messages cannot use to separate themselves. The [profile proof](../science/profile.md) removes very large likelihoods and shows that the retained part approaches a common multiple of the maximally mixed state. This leaves exactly the asymptotic distinguishability attained by the word test.
 
 The [cutoff theorem](../science/model.md#the-cutoff-theorem) measures the displacement x of the retained signal from the matching threshold. For n spins the signal is r√n and the threshold is √(2d ln n), both measured in units of the score's limiting standard deviation. More time means a smaller signal, hence a smaller x. At zero displacement, half the distinguishability remains. A fair guess already succeeds half the time, so the limiting success there is **three quarters**. This is an asymptotic statement about the best possible design. The three-spin parity calculation above concerns one fixed design.
+
+## How often can a rare thermal event occur?
+
+Return to §3.1 and keep just one outcome of a binary measurement. Write its effect as $`0\le E\le I`$. The [rare-event problem](../science/rare-events.md) sets $`q=1/4`$, $`\tau=\mathrm{diag}(1-q,q)`$ and $`G=\tau^{\otimes n}`$. The **size** of the test is its acceptance probability $`\mathrm{Tr}(GE)`$ at equilibrium. Its **power** is the acceptance probability on the stored state. Each site independently keeps its input with probability $`r`$ and returns to $`\tau`$ otherwise.
+
+For example, ask whether the first $`t`$ spins are all empty. At equilibrium the size is $`(3/4)^t`$. For $`t=\lfloor b\log_{4/3}n\rfloor`$ with fixed $`b\gt0`$, rounding puts this between $`n^{-b}`$ and $`(4/3)n^{-b}`$. The proof covers every effect of size $`O(n^{-b})`$, including joint measurements in other bases.
+
+### Why keep the conditional states mixed?
+
+Assume that each pair of the input $`\rho`$ has state $`\tau\otimes\tau`$. Write $`S_2`$ for von Neumann entropy in bits and $`h_2`$ for binary entropy in bits. The correlation budget is
+
+```math
+n h_2(q)-S_2(\rho)\le \alpha n h_2(q),\qquad 0\le\alpha\le1.
+```
+
+Revisit [M22](MILESTONES.md). After conditioning on Pauli measurements of a short random prefix, keep the conditional one-site states before noise. A mixed state and a random choice of its pure eigenstates have the same density matrix. Their average entropies differ. For example, the thermal state carries $`h_2(q)`$ bits, while either eigenstate alone carries zero.
+
+Use §5.2 to bound the entropy lost to the short measurement record and apply subadditivity to the remaining sites. Their average sum of conditional entropies must still reach $`(1-\alpha)n h_2(q)-o(n)`$. The pair constraint concentrates the mean excitation near $`q`$. Concavity then puts an upper bound of $`n h_2(q)+o(n)`$ on that sum for typical records. A branch with almost pure sites contributes very little, so these branches together can weigh at most $`\alpha+o(1)`$.
+
+### How does test size enter the proof?
+
+The thermal weights vary between energy levels. For Hermitian operators use the inner product
+
+```math
+\langle A,B\rangle_G=\mathrm{Tr}(G^{1/2}A G^{1/2}B).
+```
+
+Try replacing $`B=E`$ by $`I`$ with $`A=E`$. The increase is nonnegative because $`G^{1/2}E G^{1/2}`$ and $`I-E`$ are positive. Thus the squared norm of the test is at most its size, even if $`E`$ and $`G`$ fail to commute.
+
+In [M26 and M29](MILESTONES.md), cap each branch likelihood at $`n^{1+b}/(\ln n)^7`$. The weighted second moment of the averaged capped part is $`o(n^b)`$, so Cauchy–Schwarz makes its contribution vanish.
+
+To see why purity matters above the cap, take a conditional site with excitation $`p`$ and off-diagonal entry $`c`$. Its contribution to the leading log-likelihood variance, in units of $`r^2`$, is
+
+```math
+\frac{(p-q)^2+|c|^2}{q(1-q)}
+=1+\frac{(1-2q)(p-q)-[p(1-p)-|c|^2]}{q(1-q)}.
+```
+
+The square brackets contain the determinant of the site state. Average over sites in a branch. When the mean excitation is close to $`q`$, the linear term nearly cancels, leaving a loss whenever the average determinant stays positive. The [tail estimate](../science/rare-events.md) shows that only branches with almost pure sites can put appreciable mass above the cap.
+
+When $`\sqrt n\,r-\sqrt{2(1+b)\ln n}\to x`$, the resulting upper bound on limiting power is $`\alpha\Phi(x)`$. Here $`\Phi`$ is the standard normal cumulative distribution function. At $`x=0`$ with half the correlation budget, this gives **one quarter** for the rare event.
+
+For the reset application, read §§3.3.2–3.3.3 on comparing channels with a reference and §4.3 on majorization. A register reset must work on a Gibbs input, which gives a test of the size computed above. Within each excitation sector, a permutation can move the most likely strings to the positions where the designated block is empty.

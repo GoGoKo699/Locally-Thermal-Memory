@@ -16,6 +16,10 @@ A word drawn from a short list can look random on every small group of sites. It
 2. [Overlap](overlap.md) draws two components independently from the same message. The k-spin constraint makes strong alignment rare. Two copies enter this calculation because a local expectation and its square have different dependence on the allowed error.
 3. [The transition profile](profile.md) cuts off the largest eigenvalues of each likelihood. The retained part approaches a common multiple of the uniform state. Its trace is the portion no measurement can use to distinguish the two messages.
 
+## Thermal tests with a smaller false alarm probability
+
+[Detecting rare thermal events](rare-events.md) uses a quarter-filled bath and an initial correlation budget. The thermal likelihood bound accounts for the input entropy and an acceptance probability that vanishes at equilibrium. The companion reset construction attains this bound.
+
 ## What the result tells us
 
 [Interpretation](interpretation.md) works through seven spins, compares the loss time with repetition and explains why common noise can preserve a bit indefinitely. It also derives the corresponding distance from infinite-temperature equilibrium.

@@ -33,3 +33,7 @@ The short binary arrays in [the construction](../science/encoding.md) are classi
 [Watrous](https://cs.uwaterloo.ca/~watrous/TQI/) supplies the state discrimination and entropy background. The [reading guide](../learning/WATROUS_BRIDGE.md) gives section-level pointers. The probabilistic limit steps use the Lindeberg central limit theorem and Cramér–Wold with the boundedness and covariance conditions verified in the proof.
 
 These comparisons identify the ingredients used and the limits of the nearby statements. They do not establish exhaustive priority.
+
+## Tests on a quarter-filled bath
+
+The [rare-event result](../science/rare-events.md) reuses the prefix and overlap ideas above. Its input has an entropy floor and its reference state has unequal eigenvalues. The weighted positive pairing handles incompatible measurement bases. Keeping the mixed conditional factors lets the entropy floor bound the weight of almost pure branches. The [companion reset proof](https://github.com/GoGoKo699/Locally-Thermal-Correlation-Cooling/blob/main/science/noisy-reset.md) derives the thermal test size from energy conservation and constructs a single permutation in each sector. Its list of candidate words uses the elementary projective construction of pairwise independent linear forms over a finite field.

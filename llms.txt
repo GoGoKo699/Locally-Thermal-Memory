@@ -7,6 +7,7 @@
 - [Overview](README.md) gives the seven-spin example and the leading time scale.
 - [The model and cutoff](science/model.md) define trace-distance tolerance on every k-site marginal of each message, the order of limits and the Gaussian profile.
 - [Proof map](science/README.md) connects the construction and the uniform converse.
+- [Detecting rare thermal events](science/rare-events.md) gives the quantum converse for thermal tests. The thermal likelihood bound accounts for the input entropy and an acceptance probability that vanishes at equilibrium.
 - [How is the bit stored?](science/encoding.md) gives the array, fixed sign translation, decoder and costs.
 - [Are mixed states required?](science/pure.md) proves the locally constrained span result.
 - [Why do product states suffice after noise?](science/conditioning.md) bounds the global approximation error with a sampled prefix and conditional information.
@@ -23,4 +24,4 @@
 
 ## Keep the distinctions
 
-The reader sees one noisy register without side information or interventions. The writer may use arbitrary entangled states. The optimized quantity is success on two equally likely labels, equal to half of one plus the output trace distance. The 75 percent midpoint is asymptotic. The local tolerance is imposed before storage. Pure-state attainment does not guarantee transmission of an unknown qubit. The two replicas and the prefix record belong only to the proof.
+In the binary experiment the reader sees one noisy register without side information or interventions. The writer may use arbitrary entangled states. The optimized quantity is success on two equally likely labels, equal to half of one plus the output trace distance. The 75 percent midpoint is asymptotic. The local tolerance is imposed before storage. Pure-state attainment does not guarantee transmission of an unknown qubit. The two replicas and the prefix record belong only to the proof.
