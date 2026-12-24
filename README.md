@@ -23,7 +23,7 @@ Require the same local equilibrium on every group of $`k\ge2`$ spins, with $`k`$
 
 If $`\sqrt n\,e^{-t}-\sqrt{2d\ln n}\to x`$, the optimal equal-prior success tends to $`(1+\Phi(x))/2`$, where $`\Phi`$ is the standard normal cumulative distribution function. For pairs, the full leading penalty already applies once the local error is at most $`1/\sqrt n`$.
 
-**Classical words and single-spin measurements attain this limit.** The upper bound allows arbitrary entangled inputs and collective readout. Nothing intervenes during storage, and the reader has no side information. The stored information is one classical bit.
+**Classical words and single-spin measurements attain this limit.** The upper bound allows arbitrary entangled inputs and collective readout. Nothing intervenes during storage, and the reader has no side information. The same limit holds for [orthogonal pure inputs](science/pure.md), even when every superposition must look locally thermal. The guarantee concerns one classical bit.
 
 ## Read the argument
 
