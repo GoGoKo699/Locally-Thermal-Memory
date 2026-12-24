@@ -1,10 +1,12 @@
 # How long can a hidden bit survive?
 
-[Worked example and Watrous guide](WATROUS_BRIDGE.md) · [Scientific account](../science/README.md) · [Finite checks](../verification/README.md)
+[Worked example and Watrous guide](WATROUS_BRIDGE.md) · [Scientific account](../science/README.md) · [Rare thermal events](../science/rare-events.md) · [Finite checks](../verification/README.md)
 
 The first **11 milestones** build the language needed to compare a local test with a measurement on the whole memory. The next **19** follow the two sides of the result. The encoding gives a benchmark using single-spin measurements and a classical search. The longer part of the argument explains why arbitrary quantum states cannot beat it in the limit.
 
 Section numbers refer to John Watrous, [*The Theory of Quantum Information*, 2018 manuscript](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf). Each entry names the earlier ideas it uses and links to the corresponding argument.
+
+For [tests with a small thermal probability](WATROUS_BRIDGE.md#how-often-can-a-rare-thermal-event-occur), revisit M06, M22, M26 and M29. The extra exercises use a quarter-filled thermal state and an entropy budget in bits.
 
 ## Background and preliminaries
 
@@ -31,6 +33,8 @@ Combine M02 and M04. Independent errors multiply the attenuation factors for a p
 ### M06 · How is readout quality measured?
 
 Use M03–M05 to identify the two possible noisy output states. With equal priors, their trace distance is twice optimal guessing success minus one. This lets the [optimization](../science/model.md) include every joint measurement without constructing it. See Watrous §3.1.1, Theorem 3.4.
+
+**Thermal test.** Keep one outcome of the measurement. For the event that ten designated spins are empty, compute its probability under independent thermal spins with excitation probability one quarter. Which quantity replaces equal-prior guessing success in the [rare-event problem](../science/rare-events.md)?
 
 ### M07 · What does trace distance become for a classical record?
 
@@ -98,6 +102,8 @@ Use M09 and M20. The expected squared length of a predicted Bloch vector increas
 
 Use M19–M21 in the entropy sum from M10. Balance the prefix cost against the remaining correlations. Resolve each shortened posterior vector as a mixture of unit vectors before attenuation. The [resulting product mixture](../science/conditioning.md) has the physical polarization r in each component.
 
+**Thermal test.** Stop before drawing pure states. Compare the entropy of a thermal qubit with the average entropy of its two pure eigenstates. Use Watrous §5.2 to explain [which entropy survives conditioning](WATROUS_BRIDGE.md#why-keep-the-conditional-states-mixed) and Theorem 5.38 to control the approximation error.
+
 ### M23 · Which feature of that mixture records the local constraint?
 
 Draw two independent components of M22 and sum the inner products of their directions. Large alignment means unusually similar candidate patterns. Relate the two draws to two independent copies of the same encoding, as in the [overlap argument](../science/overlap.md). The decoder still receives one register.
@@ -114,6 +120,8 @@ Use M24 to bound the probability of a large absolute overlap. Terms contributing
 
 Combine M23 and M25. Even a rare pair of identical rows can dominate a squared likelihood. A spectral cutoff limits its contribution while retaining a positive part of each approximating mixture. Follow how the [truncated likelihood](../science/profile.md) separates the retained mass from the part that may still reveal the bit.
 
+**Thermal test.** For a test of size $`O(n^{-b})`$, check that a squared norm of $`o(n^b)`$ suffices for the averaged capped likelihood. Derive this using the [thermal inner product](WATROUS_BRIDGE.md#how-does-test-size-enter-the-proof), then identify where the pair constraint saves a factor of order n up to logarithms.
+
 ### M27 · How much probability survives the cutoff?
 
 Return to the normal fluctuations in M17, now in the eigenbasis of one product component. The log likelihood is an affine function of the sign sum. Under the component's own law, the [retained mass](../science/profile.md) tends to the complementary normal probability.
@@ -125,6 +133,8 @@ For two components in M26, trace the product of their spectral projections. The 
 ### M29 · Why does the surviving mass limit every decoder?
 
 Combine M26–M28. The retained mixture concentrates around the same multiple of the maximally mixed state for either message. Only the residual mass can contribute appreciably to trace distance. Transfer this [upper bound](../science/profile.md) back through M22 to answer the quantum question in M18.
+
+**Thermal test.** Use M22 to bound the total weight of almost pure branches by the allowed fraction $`\alpha`$ of the thermal entropy, up to vanishing error. In the [rare-event proof](../science/rare-events.md), find the Gaussian tail that multiplies this fraction. Evaluate the bound at $`x=0`$ for $`\alpha=1/2`$ and compare the two experiments in M06.
 
 ### M30 · When does local equilibrium cost a readable bit?
 

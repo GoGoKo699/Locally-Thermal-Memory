@@ -12,7 +12,13 @@ t_*=\frac12\ln\frac{n}{2\ln n}.
 
 This is the large-system midpoint when every pair is maximally mixed for each message. The transition narrows as the register grows. Unconstrained repetition keeps its signal for an additional time of roughly $`(\ln\ln n)/2`$.
 
-## The full transition
+## What if a false alarm must be rare?
+
+Consider a bath with excitation probability one quarter and a test with thermal acceptance probability of order $`1/n`$. Suppose every pair is a thermal product and the initial total correlation is at most half the entropy of the thermal product. When $`\sqrt n\,r-2\sqrt{\ln n}\to x`$, the [rare-event bound](science/rare-events.md) limits acceptance on the stored bath to $`\Phi(x)/2+o(1)`$, even for entangled inputs.
+
+[Locally Thermal Correlation Cooling](https://github.com/GoGoKo699/Locally-Thermal-Correlation-Cooling) shows why this test arises. A register of $`\lfloor\log_{4/3} n\rfloor`$ thermal targets is empty with probability of order $`1/n`$. Its [sector construction](https://github.com/GoGoKo699/Locally-Thermal-Correlation-Cooling/blob/main/science/noisy-reset.md) attains the bound with classical bath states and one energy-conserving unitary.
+
+## The full binary transition
 
 Require the same local equilibrium on every group of $`k\ge2`$ spins, with $`k`$ fixed. Let $`h=\lfloor k/2\rfloor`$.
 
@@ -39,6 +45,7 @@ Start from [Watrous and the memory problem](learning/WATROUS_BRIDGE.md) or the [
 ```sh
 python3 -m pip install -r verification/requirements.txt
 python3 verification/verify.py
+python3 verification/check_likelihood.py
 ```
 
 The [verification notes](verification/README.md) describe the seven-spin example, a five-spin entangled input and two checks of the proof. The asymptotic result follows from the analytical argument.
