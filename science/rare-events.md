@@ -96,12 +96,10 @@ This is the Hilbert–Schmidt product after conjugating both arguments by $`\Gam
 Take independent copies as above. Factoring the trace over spins and using $`\mathrm{Tr}(\Delta_i)=0`$ gives
 
 ```math
-\begin{aligned}
-[A,A']&\le [L,L']\\
-&=\prod_i\left(1+r^2\mathrm{Tr}
-(\Delta_i\tau^{-1/2}\Delta_i'\tau^{-1/2})\right)\\
-&\le e^{r^2 Q}.
-\end{aligned}
+[A,A']\le [L,L']
+=\prod_i\left(1+r^2\mathrm{Tr}
+(\Delta_i\tau^{-1/2}\Delta_i'\tau^{-1/2})\right)
+\le e^{r^2 Q}.
 ```
 
 This is bounded on $`|Q|\le n/(\ln n)^2`$. The exceptional probability is $`O((\ln n)^4/n)`$ by step 2. On exceptional draws use $`[A,A']\le B[I,L']=B`$. With $`\bar A=\mathbb E A`$, independence now yields
