@@ -14,19 +14,19 @@ For the [hidden-label example](WATROUS_BRIDGE.md#when-labels-disappear), use M07
 
 ### M01 · What does a completely unpolarized spin tell us?
 
-Start with an arbitrary spin measurement. A maximally mixed qubit gives a fair result along every axis. This is the local meaning of infinite temperature in the [memory model](../science/model.md). See Watrous `2.1.2.
+Start with an arbitrary spin measurement. A maximally mixed qubit gives a fair result along every axis. This is the local meaning of infinite temperature in the [memory model](../science/model.md). See Watrous §2.1.2.
 
 ### M02 · How can a state carry information that no pair sees?
 
-Use M01 and the partial trace to check the [three-spin example](WATROUS_BRIDGE.md#three-spins-and-one-hidden-bit). Each pair is uniformly distributed for either message, yet the product of all three signs gives the message exactly. See Watrous `2.1.3.
+Use M01 and the partial trace to check the [three-spin example](WATROUS_BRIDGE.md#three-spins-and-one-hidden-bit). Each pair is uniformly distributed for either message, yet the product of all three signs gives the message exactly. See Watrous §2.1.3.
 
 ### M03 · Which local tests must each message pass?
 
-Extend M02 to every subset of a fixed size, including sites far apart. A uniform average over messages can conceal a large bias in each separate encoding. The [input constraint](../science/model.md) therefore applies to each message. See Watrous ``2.1.3 and 3.1.1.
+Extend M02 to every subset of a fixed size, including sites far apart. A uniform average over messages can conceal a large bias in each separate encoding. The [input constraint](../science/model.md) therefore applies to each message. See Watrous §§2.1.3 and 3.1.1.
 
 ### M04 · What survives one interval of storage?
 
-Mix an initial spin state with the maximally mixed state of M01. The Bloch vector shrinks by a factor called **r**. For a spin prepared and read on the same axis, the expected product of its input and output signs is r. See Watrous `2.2.3 and the [noise model](../science/model.md).
+Mix an initial spin state with the maximally mixed state of M01. The Bloch vector shrinks by a factor called **r**. For a spin prepared and read on the same axis, the expected product of its input and output signs is r. See Watrous §2.2.3 and the [noise model](../science/model.md).
 
 ### M05 · Why does independence matter?
 
@@ -34,13 +34,13 @@ Combine M02 and M04. Independent errors multiply the attenuation factors for a p
 
 ### M06 · How is readout quality measured?
 
-Use M03–M05 to identify the two possible noisy output states. With equal priors, their trace distance is twice optimal guessing success minus one. This lets the [optimization](../science/model.md) include every joint measurement without constructing it. See Watrous `3.1.1, Theorem 3.4.
+Use M03–M05 to identify the two possible noisy output states. With equal priors, their trace distance is twice optimal guessing success minus one. This lets the [optimization](../science/model.md) include every joint measurement without constructing it. See Watrous §3.1.1, Theorem 3.4.
 
 **Thermal test.** Keep one outcome of the measurement. For the event that ten designated spins are empty, compute its probability under independent thermal spins with excitation probability one quarter. Which quantity replaces equal-prior guessing success in the [rare-event problem](../science/rare-events.md)?
 
 ### M07 · What does trace distance become for a classical record?
 
-Specialize M06 to states diagonal in the same basis. Reading that basis retains the full total variation distance. The [encoding](../science/encoding.md) exploits this fact to turn a spin experiment into a test on noisy signs. See Watrous ``2.3.1 and 3.1.1.
+Specialize M06 to states diagonal in the same basis. Reading that basis retains the full total variation distance. The [encoding](../science/encoding.md) exploits this fact to turn a spin experiment into a test on noisy signs. See Watrous §§2.3.1 and 3.1.1.
 
 In the [seven-spin likelihood table](../science/pins.md#start-with-seven), show why the two shuffles give identical decisions. Use the [spin code](../science/spin.md) to test what would be lost by measuring only weight.
 
@@ -50,11 +50,11 @@ Using M04 and M07, multiply each observed sign by its predicted sign and sum. Fo
 
 ### M09 · Can a measurement change what we predict elsewhere?
 
-In M02, observing the first two signs lets us predict the third for a known message. Conditioning can change a prediction about the rest even though averaging over the extra outcomes restores the previous prediction. The [conditioning argument](../science/conditioning.md) uses both facts. See Watrous ``2.1.3 and 2.3.
+In M02, observing the first two signs lets us predict the third for a known message. Conditioning can change a prediction about the rest even though averaging over the extra outcomes restores the previous prediction. The [conditioning argument](../science/conditioning.md) uses both facts. See Watrous §§2.1.3 and 2.3.
 
 ### M10 · How can small errors in prediction control a joint state?
 
-Combine M06 and M09. Relative entropy to a product of marginals adds up the information each site shares with earlier sites. Bounding that sum controls the error of the whole product approximation in trace distance. See Watrous ``5.1.2 and 5.2 and the [entropy argument](../science/conditioning.md).
+Combine M06 and M09. Relative entropy to a product of marginals adds up the information each site shares with earlier sites. Bounding that sum controls the error of the whole product approximation in trace distance. See Watrous §§5.1.2 and 5.2 and the [entropy argument](../science/conditioning.md).
 
 ### M11 · What would settle the memory problem?
 
@@ -106,7 +106,7 @@ Use M09 and M20. The expected squared length of a predicted Bloch vector increas
 
 Use M19–M21 in the entropy sum from M10. Balance the prefix cost against the remaining correlations. Resolve each shortened posterior vector as a mixture of unit vectors before attenuation. The [resulting product mixture](../science/conditioning.md) has the physical polarization r in each component.
 
-**Thermal test.** Stop before drawing pure states. Compare the entropy of a thermal qubit with the average entropy of its two pure eigenstates. Use Watrous `5.2 to explain [which entropy survives conditioning](WATROUS_BRIDGE.md#why-keep-the-conditional-states-mixed) and Theorem 5.38 to control the approximation error.
+**Thermal test.** Stop before drawing pure states. Compare the entropy of a thermal qubit with the average entropy of its two pure eigenstates. Use Watrous §5.2 to explain [which entropy survives conditioning](WATROUS_BRIDGE.md#why-keep-the-conditional-states-mixed) and Theorem 5.38 to control the approximation error.
 
 ### M23 · Which feature of that mixture records the local constraint?
 
