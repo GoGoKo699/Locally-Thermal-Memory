@@ -95,3 +95,11 @@ The square brackets contain the determinant of the site state. Average over site
 When $`\sqrt n\,r-\sqrt{2(1+b)\ln n}\to x`$, the resulting upper bound on limiting power is $`\alpha\Phi(x)`$. Here $`\Phi`$ is the standard normal cumulative distribution function. At $`x=0`$ with half the correlation budget, this gives **one quarter** for the rare event.
 
 For the reset application, read §§3.3.2–3.3.3 on comparing channels with a reference and §4.3 on majorization. A register reset must work on a Gibbs input, which gives a test of the size computed above. Within each excitation sector, a permutation can move the most likely strings to the positions where the designated block is empty.
+
+## When labels disappear
+
+Use Watrous [§7.1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.7.pdf) to average the state over permutations of the free sites. On the three-spin example, a permutation never changes the parity. On [seven spins](../science/pins.md#start-with-seven) list the seven triples whose binary labels sum to zero. Why would learning which sites were shuffled change what counts as a good decision?
+
+Return to [§3.1.1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf). Choose the larger likelihood at each string after averaging. In the three-pin column both kinds of triples give the same decision even though their probabilities differ. The loss from throwing away their labels is zero for this test. The [spin measurement](../science/spin.md) shows why counting excitations need not exhaust the information in a quantum register.
+
+Now revisit [§5.2.3](https://cs.uwaterloo.ca/~watrous/TQI/TQI.5.pdf). Convexity lets a proof reveal which earlier spins survived a replacement step, then discard that record. Follow the [visibility argument](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/1e9751488df3620c8e2b8848f9c769da5fae99cb/science/visibility.md) until you can explain why exposing the current spin's survival would weaken the bound. Apply the resulting distance estimate separately to each of the two messages. Use M17 and M29 to recover the [new midpoint](../science/pins.md#the-optimum-in-the-window).

@@ -8,6 +8,8 @@ Section numbers refer to John Watrous, [*The Theory of Quantum Information*, 201
 
 For [tests with a small thermal probability](WATROUS_BRIDGE.md#how-often-can-a-rare-thermal-event-occur), revisit M06, M22, M26 and M29. The extra exercises use a quarter-filled thermal state and an entropy budget in bits.
 
+For the [hidden-label example](WATROUS_BRIDGE.md#when-labels-disappear), use M07, M15, M17, M29 and M30. Compare weight, total spin and the full list of row scores.
+
 ## Background and preliminaries
 
 ### M01 · What does a completely unpolarized spin tell us?
@@ -39,6 +41,8 @@ Use M03–M05 to identify the two possible noisy output states. With equal prior
 ### M07 · What does trace distance become for a classical record?
 
 Specialize M06 to states diagonal in the same basis. Reading that basis retains the full total variation distance. The [encoding](../science/encoding.md) exploits this fact to turn a spin experiment into a test on noisy signs. See Watrous §§2.3.1 and 3.1.1.
+
+In the [seven-spin likelihood table](../science/pins.md#start-with-seven), show why the two shuffles give identical decisions. Use the [spin code](../science/spin.md) to test what would be lost by measuring only weight.
 
 ### M08 · How much evidence does a known string supply?
 
@@ -139,3 +143,5 @@ Combine M26–M28. The retained mixture concentrates around the same multiple of
 ### M30 · When does local equilibrium cost a readable bit?
 
 Match M17 and M29 using M06. At the center of the transition half the distinguishability remains, so the limiting guessing probability is three quarters. Explain how M14 changes the storage time when the initial marginals may deviate from equilibrium, and why M05 rules out a conclusion for arbitrary correlated noise. See the [physical interpretation](../science/interpretation.md).
+
+**Hidden positions.** Apply M06 twice to the [uniform distance comparison](../science/pins.md#why-a-quantum-encoder-cannot-move-the-transition). Explain why the error remains small after optimization. Rework M15 and M17 for the exact bitwise complement and compute the shift in time.
