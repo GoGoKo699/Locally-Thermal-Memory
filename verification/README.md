@@ -23,3 +23,11 @@ For the seven-spin example, the two messages use the array and its global sign r
 ## Rare thermal events
 
 [The likelihood check](check_likelihood.py) tests the sparse Pauli preparation on all four matrix units. It compares direct weighted inner products with their product formula on two coherent three-site products that fail to commute. The overlap decreases from 0.998092091 to 0.986097964 under the spectral cap. It also verifies positive order, the thermal cost bound and Cauchy–Schwarz. Two mixed branches with the same mean excitation have different variance coefficients, 0.280888889 and 0.170488889 per site. The [rare-event proof](../science/rare-events.md) explains why one cannot set both coefficients to one.
+
+## Hidden labels
+
+Run `python3 verification/check_pins.py` and `python3 verification/check_window.py` with Python 3.10 or later. The [exact check](check_pins.py) uses integer counts and fractions. It checks accidental fixed points, distinguishes the individual likelihoods from a derangement model, enumerates all fully shuffled diagonal vertices and evaluates the spin projectors by distance.
+
+The [seeded experiment](check_window.py) tests every seven-site transform against direct scores. It then uses 2048 paired draws per row at lengths 127, 511, 2047 and 8191. It compares actual hidden pins against independent visibility $`r\lfloor n/2\rfloor/n`$. Complementing the same samples estimates false alarms. Each success estimate has standard error at most 0.0111. Comparisons share randomness.
+
+At length 8191 the offset-zero run gave about 0.650 for the one-sided test, compared with 0.642 in the product simulation. The extra threshold margin is still 0.518 standard deviations. A planted Gaussian score with this margin and no false alarms predicts about 0.651. These are finite checks of a particular decoder. The [limiting optimum](../science/pins.md) follows from the proof.

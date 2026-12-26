@@ -6,6 +6,7 @@
 
 - [Overview](README.md) gives the seven-spin example and the leading time scale.
 - [The model and cutoff](science/model.md) define trace-distance tolerance on every k-site marginal of each message, the order of limits and the Gaussian profile.
+- [Hidden pins](science/pins.md) gives the shifted critical window and a fast decoder. [Spin sectors](science/spin.md) beat the fully shuffled diagonal optimum at seven spins. See [exact counts](verification/check_pins.py) and [finite simulations](verification/check_window.py).
 - [Proof map](science/README.md) connects the construction and the uniform converse.
 - [Detecting rare thermal events](science/rare-events.md) gives the quantum converse for thermal tests. The thermal likelihood bound accounts for the input entropy and an acceptance probability that vanishes at equilibrium.
 - [How is the bit stored?](science/encoding.md) gives the array, fixed sign translation, decoder and costs.

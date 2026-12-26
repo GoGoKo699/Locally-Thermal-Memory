@@ -12,6 +12,12 @@ t_*=\frac12\ln\frac{n}{2\ln n}.
 
 This is the large-system midpoint when every pair is maximally mixed for each message. The transition narrows as the register grows. Unconstrained repetition keeps its signal for an additional time of roughly $`(\ln\ln n)/2`$.
 
+## What if half the labels are lost?
+
+Secretly pin half the positions, rounded down, then uniformly shuffle the rest. In the seven-spin example, three hidden pins give exactly the same **69.2913%** as a full shuffle. A [quantum code based on total spin](science/spin.md) reaches **72.3840%** in both cases.
+
+For growing registers the [75% threshold](science/pins.md) becomes $`r\sqrt n/2\simeq\sqrt{2\ln n}`$, with $`r=e^{-t}`$. The whole Gaussian profile survives this change of scale, even allowing entangled encodings. [Partial Shuffle Entanglement](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/1e9751488df3620c8e2b8848f9c769da5fae99cb/science/visibility.md) proves the uniform approximation that makes the intact-label result applicable. At lengths one less than a power of two, the original complemented parity construction attains the limit.
+
 ## What if a false alarm must be rare?
 
 Consider a bath with excitation probability one quarter and a test with thermal acceptance probability of order $`1/n`$. Suppose every pair is a thermal product and the initial total correlation is at most half the entropy of the thermal product. When $`\sqrt n\,r-2\sqrt{\ln n}\to x`$, the [rare-event bound](science/rare-events.md) limits acceptance on the stored bath to $`\Phi(x)/2+o(1)`$, even for entangled inputs.
@@ -45,6 +51,8 @@ Start from [Watrous and the memory problem](learning/WATROUS_BRIDGE.md) or the [
 ```sh
 python3 -m pip install -r verification/requirements.txt
 python3 verification/verify.py
+python3 verification/check_pins.py
+python3 verification/check_window.py
 python3 verification/check_likelihood.py
 ```
 

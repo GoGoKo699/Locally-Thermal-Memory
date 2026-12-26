@@ -55,7 +55,7 @@ The [cutoff theorem](../science/model.md#the-cutoff-theorem) measures the displa
 
 ## How often can a rare thermal event occur?
 
-Return to §3.1 and keep just one outcome of a binary measurement. Write its effect as $`0\le E\le I`$. The [rare-event problem](../science/rare-events.md) sets $`q=1/4`$, $`\tau=\mathrm{diag}(1-q,q)`$ and $`G=\tau^{\otimes n}`$. The **size** of the test is its acceptance probability $`\mathrm{Tr}(GE)`$ at equilibrium. Its **power** is the acceptance probability on the stored state. Each site independently keeps its input with probability $`r`$ and returns to $`\tau`$ otherwise.
+Return to `3.1 and keep just one outcome of a binary measurement. Write its effect as $`0\le E\le I`$. The [rare-event problem](../science/rare-events.md) sets $`q=1/4`$, $`\tau=\mathrm{diag}(1-q,q)`$ and $`G=\tau^{\otimes n}`$. The **size** of the test is its acceptance probability $`\mathrm{Tr}(GE)`$ at equilibrium. Its **power** is the acceptance probability on the stored state. Each site independently keeps its input with probability $`r`$ and returns to $`\tau`$ otherwise.
 
 For example, ask whether the first $`t`$ spins are all empty. At equilibrium the size is $`(3/4)^t`$. For $`t=\lfloor b\log_{4/3}n\rfloor`$ with fixed $`b\gt0`$, rounding puts this between $`n^{-b}`$ and $`(4/3)n^{-b}`$. The proof covers every effect of size $`O(n^{-b})`$, including joint measurements in other bases.
 
@@ -69,7 +69,7 @@ n h_2(q)-S_2(\rho)\le \alpha n h_2(q),\qquad 0\le\alpha\le1.
 
 Revisit [M22](MILESTONES.md). After conditioning on Pauli measurements of a short random prefix, keep the conditional one-site states before noise. A mixed state and a random choice of its pure eigenstates have the same density matrix. Their average entropies differ. For example, the thermal state carries $`h_2(q)`$ bits, while either eigenstate alone carries zero.
 
-Use §5.2 to bound the entropy lost to the short measurement record and apply subadditivity to the remaining sites. Their average sum of conditional entropies must still reach $`(1-\alpha)n h_2(q)-o(n)`$. The pair constraint concentrates the mean excitation near $`q`$. Concavity then puts an upper bound of $`n h_2(q)+o(n)`$ on that sum for typical records. A branch with almost pure sites contributes very little, so these branches together can weigh at most $`\alpha+o(1)`$.
+Use `5.2 to bound the entropy lost to the short measurement record and apply subadditivity to the remaining sites. Their average sum of conditional entropies must still reach $`(1-\alpha)n h_2(q)-o(n)`$. The pair constraint concentrates the mean excitation near $`q`$. Concavity then puts an upper bound of $`n h_2(q)+o(n)`$ on that sum for typical records. A branch with almost pure sites contributes very little, so these branches together can weigh at most $`\alpha+o(1)`$.
 
 ### How does test size enter the proof?
 
@@ -94,4 +94,12 @@ The square brackets contain the determinant of the site state. Average over site
 
 When $`\sqrt n\,r-\sqrt{2(1+b)\ln n}\to x`$, the resulting upper bound on limiting power is $`\alpha\Phi(x)`$. Here $`\Phi`$ is the standard normal cumulative distribution function. At $`x=0`$ with half the correlation budget, this gives **one quarter** for the rare event.
 
-For the reset application, read §§3.3.2–3.3.3 on comparing channels with a reference and §4.3 on majorization. A register reset must work on a Gibbs input, which gives a test of the size computed above. Within each excitation sector, a permutation can move the most likely strings to the positions where the designated block is empty.
+For the reset application, read ``3.3.2–3.3.3 on comparing channels with a reference and `4.3 on majorization. A register reset must work on a Gibbs input, which gives a test of the size computed above. Within each excitation sector, a permutation can move the most likely strings to the positions where the designated block is empty.
+
+## When labels disappear
+
+Use Watrous [`7.1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.7.pdf) to average the state over permutations of the free sites. On the three-spin example, a permutation never changes the parity. On [seven spins](../science/pins.md#start-with-seven) list the seven triples whose binary labels sum to zero. Why would learning which sites were shuffled change what counts as a good decision?
+
+Return to [`3.1.1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf). Choose the larger likelihood at each string after averaging. In the three-pin column both kinds of triples give the same decision even though their probabilities differ. The loss from throwing away their labels is zero for this test. The [spin measurement](../science/spin.md) shows why counting excitations need not exhaust the information in a quantum register.
+
+Now revisit [`5.2.3](https://cs.uwaterloo.ca/~watrous/TQI/TQI.5.pdf). Convexity lets a proof reveal which earlier spins survived a replacement step, then discard that record. Follow the [visibility argument](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/1e9751488df3620c8e2b8848f9c769da5fae99cb/science/visibility.md) until you can explain why exposing the current spin's survival would weaken the bound. Apply the resulting distance estimate separately to each of the two messages. Use M17 and M29 to recover the [new midpoint](../science/pins.md#the-optimum-in-the-window).

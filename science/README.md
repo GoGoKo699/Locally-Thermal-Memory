@@ -20,6 +20,10 @@ A word drawn from a short list can look random on every small group of sites. It
 
 [Detecting rare thermal events](rare-events.md) uses a quarter-filled bath and an initial correlation budget. The thermal likelihood bound accounts for the input entropy and an acceptance probability that vanishes at equilibrium. The companion reset construction attains this bound.
 
+## Hidden labels
+
+[The pinned memory](pins.md) begins with the exact likelihoods of seven-spin parity words and ends with a fast decoder for the Gaussian transition. [Total spin and magnetic number](spin.md) retain more information than a classical weight at seven spins. The asymptotic upper bound covers both kinds of input.
+
 ## What the result tells us
 
 [Interpretation](interpretation.md) works through seven spins, compares the loss time with repetition and explains why common noise can preserve a bit indefinitely. It also derives the corresponding distance from infinite-temperature equilibrium.
