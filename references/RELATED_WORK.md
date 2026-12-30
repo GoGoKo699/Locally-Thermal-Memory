@@ -34,6 +34,10 @@ The short binary arrays in [the construction](../science/encoding.md) are classi
 
 These comparisons identify the ingredients used and the limits of the nearby statements. They do not establish exhaustive priority.
 
+## Reading the first orthogonal image
+
+[Matsumoto, §4](https://arxiv.org/abs/1010.1030) defines a reverse test by preparing a pair of quantum states from two classical laws through one channel. The [orbit argument](../science/orbit.md) uses this idea with independent signs. The extra property needed here is that every pure preparation passes the common midpoint projection with the same probability. This gives a product bound on the trace distance left after the projection. The matching readout groups X strings into disjoint sets and takes a transverse vote, keeping coherence within each set. The [unrestricted memory profile](../science/profile.md) alone bounds only the mass available for that vote.
+
 ## Tests on a quarter-filled bath
 
 The [rare-event result](../science/rare-events.md) reuses the prefix and overlap ideas above. Its input has an entropy floor and its reference state has unequal eigenvalues. The weighted positive pairing handles incompatible measurement bases. Keeping the mixed conditional factors lets the entropy floor bound the weight of almost pure branches. The [companion reset proof](https://github.com/GoGoKo699/Locally-Thermal-Correlation-Cooling/blob/main/science/noisy-reset.md) derives the thermal test size from energy conservation and constructs a single permutation in each sector. Its list of candidate words uses the elementary projective construction of pairwise independent linear forms over a finite field.

@@ -20,6 +20,15 @@ The [script](verify.py) enumerates small systems deterministically. It uses NumP
 
 For the seven-spin example, the two messages use the array and its global sign reversal. The decoder accepts the first message within one mismatch of any of its words. At polarization retention 0.75 the success probability is about 0.81908417. The optimal value printed alongside it concerns this fixed pair of diagonal states. The large-system threshold and the converse for arbitrary encodings require the analytical proofs.
 
+## Coarse matching
+
+Run `python3 verification/check_orbit.py` for two deterministic tests of the [orbit proof](../science/orbit.md). The [script](check_orbit.py) uses NumPy with absolute tolerance 2e-12.
+
+* For five unequal tilts, the classical sign mixture reconstructs each density matrix and every pure component has the same midpoint pass probability. Direct matrix multiplication and sequential sign enumeration give disagreement probability 0.02239161. The trace distance of the two unnormalized projected states is 0.33149382, below the common pass probability times the classical total variation distance, 0.41150948.
+* For the seven nonempty parities of three bits, a score of at least five allows at most one mismatch. The script checks disjointness, the binary measurement effects and invariance under all eight word translations. At retention 0.75 and tilt 0.36 radians the [coarse match and transverse vote](../learning/WATROUS_BRIDGE.md#why-keep-a-coarse-match) succeed with probability 0.60768014. Reading the full X string first gives 0.50000000.
+
+The second test uses a noisy mixture of data words. The clock, the suppression of coherent cross terms and the large-system limit are separate steps in the proof.
+
 ## Rare thermal events
 
 [The likelihood check](check_likelihood.py) tests the sparse Pauli preparation on all four matrix units. It compares direct weighted inner products with their product formula on two coherent three-site products that fail to commute. The overlap decreases from 0.998092091 to 0.986097964 under the spectral cap. It also verifies positive order, the thermal cost bound and Cauchy–Schwarz. Two mixed branches with the same mean excitation have different variance coefficients, 0.280888889 and 0.170488889 per site. The [rare-event proof](../science/rare-events.md) explains why one cannot set both coefficients to one.

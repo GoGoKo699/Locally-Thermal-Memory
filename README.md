@@ -12,6 +12,14 @@ t_*=\frac12\ln\frac{n}{2\ln n}.
 
 This is the large-system midpoint when every pair is maximally mixed for each message. The transition narrows as the register grows. Unconstrained repetition keeps its signal for an additional time of roughly $`(\ln\ln n)/2`$.
 
+## What if one pulse must write the bit?
+
+Choose a pure state with every pair maximally mixed. Encode the other message by its **first orthogonal image** in a uniform Z field. Let t be the pulse duration and r the independent polarization retention during subsequent storage. Write zₙ = √(2 ln n).
+
+When r√n − zₙ → x and t zₙ → c > 0, the [optimal success](science/orbit.md) tends to **½ + Φ(x) [Φ(c) − ½]**. At x = 0 and c = 1, this gives 67.07% instead of the 75% available with unrestricted messages.
+
+[Locally Thermal Orthogonality](https://github.com/GoGoKo699/Locally-Thermal-Orthogonality/blob/f90fb4cee66a1db0440c5fd486f4d4d37273522b/science/clock.md) sets the first zero exactly with a quadratic clock on O(ln n) spins. The remaining spins carry a hidden parity word. A single binary measurement makes a coarse match and takes a transverse vote. Reading every X sign first would destroy the vote. The converse bounds how much of the surviving signal can distinguish two nearby orientations.
+
 ## What if half the labels are lost?
 
 Secretly pin half the positions, rounded down, then uniformly shuffle the rest. In the seven-spin example, three hidden pins give exactly the same **69.2913%** as a full shuffle. A [quantum code based on total spin](science/spin.md) reaches **72.3840%** in both cases.
@@ -24,7 +32,7 @@ Consider a bath with excitation probability one quarter and a test with thermal 
 
 [Locally Thermal Correlation Cooling](https://github.com/GoGoKo699/Locally-Thermal-Correlation-Cooling) shows why this test arises. A register of $`\lfloor\log_{4/3} n\rfloor`$ thermal targets is empty with probability of order $`1/n`$. Its [sector construction](https://github.com/GoGoKo699/Locally-Thermal-Correlation-Cooling/blob/main/science/noisy-reset.md) attains the bound with classical bath states and one energy-conserving unitary.
 
-## The full binary transition
+## The full binary transition for freely chosen messages
 
 Require the same local equilibrium on every group of $`k\ge2`$ spins, with $`k`$ fixed. Let $`h=\lfloor k/2\rfloor`$.
 
@@ -54,6 +62,7 @@ python3 verification/verify.py
 python3 verification/check_pins.py
 python3 verification/check_window.py
 python3 verification/check_likelihood.py
+python3 verification/check_orbit.py
 ```
 
 The [verification notes](verification/README.md) describe the seven-spin example, a five-spin entangled input and two checks of the proof. The asymptotic result follows from the analytical argument.

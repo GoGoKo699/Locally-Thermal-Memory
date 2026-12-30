@@ -1,11 +1,12 @@
 # Locally Thermal Memory
 
-> Optimize a single classical bit under independent depolarization, conditional on locally uniform inputs. The best asymptotic readout uses single-spin Z measurements and classical processing.
+> Optimize a single classical bit under independent depolarization, conditional on locally uniform inputs. For freely chosen messages the best asymptotic readout uses single-spin Z measurements and classical processing.
 
 ## Scientific questions
 
 - [Overview](README.md) gives the seven-spin example and the leading time scale.
 - [The model and cutoff](science/model.md) define trace-distance tolerance on every k-site marginal of each message, the order of limits and the Gaussian profile.
+- [First orthogonal image](science/orbit.md) gives the sharp angle-dependent success when one uniform pulse must write the second message. See [the readout check](verification/check_orbit.py) for a coarse projection versus full X readout.
 - [Hidden pins](science/pins.md) gives the shifted critical window and a fast decoder. [Spin sectors](science/spin.md) beat the fully shuffled diagonal optimum at seven spins. See [exact counts](verification/check_pins.py) and [finite simulations](verification/check_window.py).
 - [Proof map](science/README.md) connects the construction and the uniform converse.
 - [Detecting rare thermal events](science/rare-events.md) gives the quantum converse for thermal tests. The thermal likelihood bound accounts for the input entropy and an acceptance probability that vanishes at equilibrium.

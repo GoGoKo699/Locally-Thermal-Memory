@@ -10,6 +10,8 @@ For [tests with a small thermal probability](WATROUS_BRIDGE.md#how-often-can-a-r
 
 For the [hidden-label example](WATROUS_BRIDGE.md#when-labels-disappear), use M07, M15, M17, M29 and M30. Compare weight, total spin and the full list of row scores.
 
+For the [first orthogonal image](WATROUS_BRIDGE.md#why-keep-a-coarse-match), revisit M02, M04, M06 and M12, then follow the orbit exercises at M16, M26, M28 and M30. The reader has one register and reports only a bit.
+
 ## Background and preliminaries
 
 ### M01 · What does a completely unpolarized spin tell us?
@@ -82,6 +84,8 @@ With M12–M14, flip a fixed set of columns for the second message. Each local p
 
 Apply M08 to every candidate row of the first array. Averaging over translations makes the second message's output uniform. A tail bound for each candidate and a union bound control false detections even when the scores are dependent. See the [threshold test](../science/encoding.md).
 
+**Orbit.** Use Watrous §2.3 to write the projector onto all X strings within one mismatch of a given seven-spin word from M12. How many strings does it retain? Compare the [two transverse votes](../verification/README.md#coarse-matching) with and without measuring the individual X signs.
+
 ### M17 · Where does the Gaussian lower bound come from?
 
 Under the first message, the actual row is among those scanned in M16. Its normalized fluctuations approach a standard normal law. Track how a constant displacement of its mean from the threshold changes the hit probability, then use M06 to convert this into a [success guarantee](../science/encoding.md).
@@ -126,6 +130,8 @@ Combine M23 and M25. Even a rare pair of identical rows can dominate a squared l
 
 **Thermal test.** For a test of size $`O(n^{-b})`$, check that a squared norm of $`o(n^b)`$ suffices for the averaged capped likelihood. Derive this using the [thermal inner product](WATROUS_BRIDGE.md#how-does-test-size-enter-the-proof), then identify where the pair constraint saves a factor of order n up to logarithms.
 
+**Orbit.** Rotate the same product mixture of M22 to the two sides of the midpoint. In the [orbit proof](../science/orbit.md), use the disagreement probability of two threshold decisions to estimate the trace error of moving each high projection to the midpoint.
+
 ### M27 · How much probability survives the cutoff?
 
 Return to the normal fluctuations in M17, now in the eigenbasis of one product component. The log likelihood is an affine function of the sign sum. Under the component's own law, the [retained mass](../science/profile.md) tends to the complementary normal probability.
@@ -133,6 +139,8 @@ Return to the normal fluctuations in M17, now in the eigenbasis of one product c
 ### M28 · How can two incompatible eigenbases be compared?
 
 For two components in M26, trace the product of their spectral projections. The local traces give weights for pairs of signs. These are a device for evaluating a trace, with no simultaneous measurement assumption. Use M25 to see why the two sums have independent Gaussian limits for the [typical pairs](../science/profile.md).
+
+**Orbit.** For the upper bound, check that each pure sign state has the same midpoint pass probability. For the lower bound, return to the true word’s own axis in the calculation and pair its signs with the later Y signs. Why does the covariance of the normalized scores vanish? See the [two uses of the projection estimate](../science/orbit.md).
 
 ### M29 · Why does the surviving mass limit every decoder?
 
@@ -145,3 +153,5 @@ Combine M26–M28. The retained mixture concentrates around the same multiple of
 Match M17 and M29 using M06. At the center of the transition half the distinguishability remains, so the limiting guessing probability is three quarters. Explain how M14 changes the storage time when the initial marginals may deviate from equilibrium, and why M05 rules out a conclusion for arbitrary correlated noise. See the [physical interpretation](../science/interpretation.md).
 
 **Hidden positions.** Apply M06 twice to the [uniform distance comparison](../science/pins.md#why-a-quantum-encoder-cannot-move-the-transition). Explain why the error remains small after optimization. Rework M15 and M17 for the exact bitwise complement and compute the shift in time.
+
+**Orbit.** Combine M06, M16, M26 and M28. At the center of the transition, the word passes with limiting probability one half. If the conditional vote succeeds with probability three quarters, show that the [overall success](../science/orbit.md) is five eighths. Explain why orthogonality before storage alone cannot guarantee the original three quarters.

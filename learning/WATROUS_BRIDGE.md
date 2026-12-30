@@ -96,6 +96,24 @@ When $`\sqrt n\,r-\sqrt{2(1+b)\ln n}\to x`$, the resulting upper bound on limiti
 
 For the reset application, read §§3.3.2–3.3.3 on comparing channels with a reference and §4.3 on majorization. A register reset must work on a Gibbs input, which gives a test of the size computed above. Within each excitation sector, a permutation can move the most likely strings to the positions where the designated block is empty.
 
+## Why keep a coarse match?
+
+In the [orbit experiment](../science/orbit.md), one message is the first orthogonal image of the other under a uniform Z field. The field acts for time $`t`$ before storage. The retention $`r`$ is a separate parameter. Use Watrous §2.1.3 to check that local rotations preserve maximally mixed pair reductions. Then use §2.2 to commute a known rotation through depolarization and put the two images at equal angles on opposite sides of X.
+
+Try the seven-spin data block in [the finite check](../verification/check_orbit.py). Its eight words list the seven nonempty parities of each possible three-bit input. Any two words differ at four sites. In the midpoint frame, matching a word with at most one disagreement means retaining the word itself and its seven neighbors. The eight sets are disjoint. A full X measurement erases the distinction between the two tilts because their X components agree.
+
+Instead use §2.3 to project onto an entire set and keep the superpositions inside it. For word $`w`$, call this projection $`P_w`$. Give a positive vote when the Y signs weighted by $`w`$ sum to a positive number, with projector $`V_w`$. The positive answer has effect
+
+```math
+E_+=\sum_w P_w V_w P_w+\frac{1}{2}\left(I-\sum_w P_w\right).
+```
+
+The last term is a fair guess after no match. The other effect is $`I-E_+`$. Applying Z on the negative positions of a codeword multiplies all words by it and permutes the terms. The answer has the same law for every hidden word at a fixed tilt. At $`r=0.75`$ and $`t=0.36`$ the noisy word mixture gives **60.768%** success. Resolving every X sign before the vote gives **50%**. This example isolates the readout. The full construction adds a clock to enforce the first zero.
+
+For the large register, reserve $`q^2`$ spins for that clock and use $`m=n-q^2`$ data spins. Set $`z_n=\sqrt{2\ln n}`$. When $`r\sqrt n-z_n\to x`$ and $`t z_n\to c\gt0`$, the true word passes with limiting probability $`\Phi(x)`$. The conditional transverse vote succeeds with probability tending to $`\Phi(c)`$. Weight the two outcomes of the match test, including a fair guess on failure, to obtain the [attainable limit](../science/orbit.md).
+
+Why can no better binary measurement succeed more often? Use §3.1.1, Theorem 3.4, on the noisy pair. The low likelihood parts cancel up to vanishing error. For each paired component, the proof moves both high projections to one midpoint test at vanishing cost. The two component states can be prepared from different sign laws using the same pure states. Each sign string passes with the same probability. Thus the trace distance of the unnormalized projected states is bounded by the pass probability times the total variation distance of the sign laws. Work through the [orbit exercises](MILESTONES.md) to see where each factor appears.
+
 ## When labels disappear
 
 Use Watrous [§7.1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.7.pdf) to average the state over permutations of the free sites. On the three-spin example, a permutation never changes the parity. On [seven spins](../science/pins.md#start-with-seven) list the seven triples whose binary labels sum to zero. Why would learning which sites were shuffled change what counts as a good decision?
